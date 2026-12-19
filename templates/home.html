@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Forest Fire Weather Index Prediction</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #166534;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #16a34a;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #15803d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #166534;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            text-align: center;
+            color: #166534;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔥 FWI Prediction</h1>
+
+        <p class="description">
+            Forest Fire Weather Index Prediction System.
+            Enter the environmental parameters below to predict
+            the Fire Weather Index.
+        </p>
+
+        <form action="{{ url_for('predict_datapoint') }}" method="post">
+
+            <div class="form-group">
+                <label>Temperature</label>
+                <input type="number" step="any" name="Temperature" placeholder="Enter Temperature" required>
+            </div>
+
+            <div class="form-group">
+                <label>Relative Humidity (RH)</label>
+                <input type="number" step="any" name="RH" placeholder="Enter RH" required>
+            </div>
+
+            <div class="form-group">
+                <label>Wind Speed (Ws)</label>
+                <input type="number" step="any" name="Ws" placeholder="Enter Wind Speed" required>
+            </div>
+
+            <div class="form-group">
+                <label>Rain</label>
+                <input type="number" step="any" name="Rain" placeholder="Enter Rainfall" required>
+            </div>
+
+            <div class="form-group">
+                <label>FFMC</label>
+                <input type="number" step="any" name="FFMC" placeholder="Enter FFMC" required>
+            </div>
+
+            <div class="form-group">
+                <label>DMC</label>
+                <input type="number" step="any" name="DMC" placeholder="Enter DMC" required>
+            </div>
+
+            <div class="form-group">
+                <label>ISI</label>
+                <input type="number" step="any" name="ISI" placeholder="Enter ISI" required>
+            </div>
+
+            <div class="form-group">
+                <label>Classes</label>
+                <input type="number" name="Classes" placeholder="Enter Classes" required>
+            </div>
+
+            <div class="form-group">
+                <label>Region</label>
+                <input type="number" name="Region" placeholder="Enter Region" required>
+            </div>
+
+            <button type="submit">Predict FWI</button>
+
+        </form>
+
+        <div class="result">
+            <h2>FWI Prediction</h2>
+            <h3>{{ result }}</h3>
+        </div>
+
+    </div>
+
+</body>
+</html>
